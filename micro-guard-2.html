@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MICRO-GUARD – Microplastic Removal System</title>
+<meta name="claude:search" content="MICRO-GUARD is a student project website about a six-stage microplastic removal system using mesh, cloth, centrifugal and membrane filtration, themed on UN SDG 14 Life Below Water. It has an interactive working model, a live filtration simulation with sample data, components, team and future scope. Ocean-blue science exhibition style.">
+<style>
+:root{--bg:#f3fafc;--card:#fff;--tx:#0b2a3a;--mut:#4c6b7a;--p:#0a79b8;--a:#12b5a6;--bd:#cfe5ee;--warn:#fff3cd;--wt:#6b5200;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06161f;--card:#0d2733;--tx:#e6f4f8;--mut:#9bbac6;--p:#38b6ee;--a:#2dd4bf;--bd:#1b4152;--warn:#3a3000;--wt:#ffe08a}}
+:root[data-theme="dark"]{--bg:#06161f;--card:#0d2733;--tx:#e6f4f8;--mut:#9bbac6;--p:#38b6ee;--a:#2dd4bf;--bd:#1b4152;--warn:#3a3000;--wt:#ffe08a}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:4px;align-items:center;padding:8px 12px;overflow-x:auto}
+nav b{color:var(--p);margin-right:8px;white-space:nowrap}
+nav a{color:var(--tx);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--bd)}
+section{max-width:1000px;margin:auto;padding:56px 18px}
+h2{font-size:28px;margin:0 0 8px;color:var(--p)}
+.sub{color:var(--mut);margin:0 0 24px}
+.hero{background:linear-gradient(180deg,#053a5c,#0a79b8 70%,#12b5a6);color:#fff;text-align:center;padding:90px 18px 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(36px,9vw,72px);margin:8px 0;letter-spacing:2px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);padding:4px 14px;border-radius:99px;font-size:14px}
+.btn{background:var(--a);color:#032b27;border:0;padding:12px 22px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.waves{height:90px;margin-top:40px;width:200%;animation:w 9s linear infinite}
+@keyframes w{to{transform:translateX(-50%)}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h3{margin:6px 0;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14px}
+.ic{font-size:30px}
+.stages{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.st{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font:inherit;color:var(--tx);position:relative}
+.st.on{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
+.st .n{font-weight:800;color:var(--p)}
+.st small{display:block;color:var(--mut);font-size:12px}
+.flow{height:8px;border-radius:8px;margin:14px 0;background:repeating-linear-gradient(90deg,var(--p) 0 18px,var(--a) 18px 36px);background-size:36px 8px;animation:f 1s linear infinite}
+.flow.off{animation:none;opacity:.35}
+@keyframes f{to{background-position:36px 0}}
+.info{background:var(--card);border-left:5px solid var(--a);border-radius:10px;padding:14px 16px;margin-top:10px}
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.warn{background:var(--warn);color:var(--wt);padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;margin-bottom:12px;text-align:center}
+.bar{height:12px;background:var(--bd);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--a));transition:width .5s}
+.dots{display:flex;flex-wrap:wrap;gap:4px;padding:10px;border-radius:10px;min-height:90px;background:color-mix(in srgb,var(--p) 12%,var(--card))}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e0662f;transition:opacity .5s,transform .5s}
+.dots i.gone{opacity:0;transform:scale(0)}
+.dots.clean{background:color-mix(in srgb,var(--a) 18%,var(--card))}
+.pl li{padding:3px 0;color:var(--mut)}.pl li.d{color:var(--tx);font-weight:600}.pl li.off{text-decoration:line-through;opacity:.5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--bd);padding:8px;text-align:left}th{background:var(--card)}
+.tw{overflow-x:auto}
+footer{background:#053a5c;color:#cfeaf5;text-align:center;padding:28px 18px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><b>💧 MICRO-GUARD</b><a href="#home">Home</a><a href="#about">About</a><a href="#problem">Problem</a><a href="#model">Working Model</a><a href="#sim">Simulation</a><a href="#components">Components</a><a href="#innovation">Innovation</a><a href="#testing">Testing</a><a href="#impact">Impact</a><a href="#fishers">Fishermen</a><a href="#future">Future</a><a href="#team">Team</a></nav>
+
+<div class="hero" id="home">
+<span class="badge">🌊 UN SDG 14 – Life Below Water</span>
+<h1>MICRO-GUARD</h1>
+<p style="font-size:19px;margin:0">A Multi-Stage Microplastic Removal System Using Filtration and Centrifugal Separation</p>
+<p><em>“Every Second Matters for Our Oceans.”</em></p>
+<a class="btn" href="#about">Explore Our Project</a>
+<svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 V90 H0Z" fill="#f3fafc" style="fill:var(--bg)"/></svg>
+</div>
+
+<section id="about"><h2>About Our Project</h2><p class="sub">Every drop matters, every ocean counts.</p>
+<div class="grid">
+<div class="card"><div class="ic">🧪</div><h3>What are microplastics?</h3><p>Plastic fragments smaller than 5 mm, shed from bottles, textiles, cosmetics and packaging.</p></div>
+<div class="card"><div class="ic">🏭</div><h3>The pollution problem</h3><p>Microplastics pass through ordinary treatment and flow into rivers and oceans.</p></div>
+<div class="card"><div class="ic">🛡️</div><h3>Why MICRO-GUARD?</h3><p>Six stages combine physical filtration with centrifugal separation to capture particles of decreasing size.</p></div>
+</div></section>
+
+<section id="problem" style="padding-top:0"><h2>Problem Statement</h2><p class="sub">How microplastics travel from our homes to marine life.</p>
+<div class="stages" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<div class="card">🏠<h3>Sources</h3><p>Laundry, cosmetics, litter</p></div>
+<div class="card">🌊<h3>Rivers &amp; oceans</h3><p>Drains carry particles away</p></div>
+<div class="card">🐟<h3>Marine organisms</h3><p>Fish and plankton ingest them</p></div>
+<div class="card">🍽️<h3>Food chain</h3><p>Particles move up to larger animals and people</p></div>
+</div></section>
+
+<section id="model" style="padding-top:0"><h2>Interactive Working Model</h2><p class="sub">Tap any stage to see its principle and purpose.</p>
+<div class="stages" id="stages"></div><div class="warn" id="jsmsg">Interactive parts need JavaScript. Open this file in Chrome from your Downloads folder, not inside WhatsApp or a file preview.</div>
+<div class="flow" id="flow1"></div>
+<div class="info" id="info"></div>
+</section>
+
+<section id="sim" style="padding-top:0"><h2>Live Simulation Dashboard</h2>
+<div class="warn">SIMULATED DEMO – SAMPLE DATA (not real experimental results)</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button class="btn" id="bStart">▶ Start Filtration</button><button class="btn s" id="bStop" disabled>⏸ Stop Simulation</button><button class="btn s" id="bReset">↺ Reset</button></div>
+<div class="card" style="margin-bottom:12px"><h3>Process options</h3><p>Turn stages on or off and change the speed, then press Start to see how the result changes.</p><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><label><input type="checkbox" class="opt" data-i="1" checked> Mesh</label><label><input type="checkbox" class="opt" data-i="2" checked> Filter cloth</label><label><input type="checkbox" class="opt" data-i="3" checked> Centrifugal</label><label><input type="checkbox" class="opt" data-i="4" checked> Membrane</label><label>Speed <select id="spd"><option value="2600">Slow</option><option value="1800" selected>Normal</option><option value="900">Fast</option></select></label></div></div>
+<div class="flow off" id="flow2"></div>
+<div class="dash">
+<div class="card"><h3>Six-stage progress</h3><div class="bar"><i id="pbar"></i></div><ol class="pl" id="plist" style="padding-left:20px;margin:0"></ol></div>
+<div class="card"><h3>Particle removal</h3><p>Sample particles remaining: <b id="cnt">60</b> / 60</p><div class="dots" id="live"></div><p id="stmsg" style="margin-top:8px">Press Start to begin the demo.</p></div>
+</div>
+<div class="two" style="margin-top:14px">
+<div class="card"><h3>Before (inlet)</h3><div class="dots" id="before"></div></div>
+<div class="card"><h3>After (outlet)</h3><div class="dots clean" id="after"></div></div>
+</div></section>
+
+<section id="components" style="padding-top:0"><h2>Components</h2><p class="sub">The hardware behind the system.</p>
+<div class="grid" id="comps"></div></section>
+
+<section id="innovation" style="padding-top:0"><h2>Innovation and Advantages</h2>
+<div class="two">
+<div class="card"><h3>✅ Advantages</h3><p>Multi-stage design targets decreasing particle sizes. Centrifugal separation reduces load on the membrane. Built from low-cost, replaceable parts. Collected plastic goes to a waste container.</p></div>
+<div class="card"><h3>⚠️ Limitations</h3><p>Membranes can clog and need cleaning or replacement. Throughput of a small prototype is limited. Performance on real water is not yet validated.</p></div></div></section>
+
+<section id="testing" style="padding-top:0"><h2>Testing and Results</h2>
+<div class="warn">Experimental validation is pending. No verified removal efficiency is available yet.</div>
+<div class="tw"><table><tr><th>Trial</th><th>Sample type</th><th>Particles before</th><th>Particles after</th><th>Removal efficiency</th></tr>
+<tr><td colspan="5" style="color:var(--mut);text-align:center">No experimental data recorded yet</td></tr></table></div></section>
+
+<section id="impact" style="padding-top:0"><h2>Environmental Benefits</h2>
+<div class="grid"><div class="card"><div class="ic">🐠</div><h3>Marine biodiversity</h3><p>Less plastic ingested by marine life.</p></div><div class="card"><div class="ic">💧</div><h3>Cleaner water</h3><p>Fewer microplastics reaching rivers and seas.</p></div><div class="card"><div class="ic">🌍</div><h3>SDG 14</h3><p>Supports reducing marine pollution of all kinds.</p></div><div class="card"><div class="ic">♻️</div><h3>Waste reduction</h3><p>Captured plastic is collected for proper disposal.</p></div></div></section>
+
+<section id="fishers" style="padding-top:0"><h2>Impact on Fishermen and Marine Ecosystem</h2><p class="sub">Why stopping microplastics before they reach the sea matters.</p>
+<div class="grid"><div class="card"><div class="ic">🐟</div><h3>Marine ecosystem</h3><p>Microplastics have been found in plankton, fish and shellfish, so they can enter the marine food chain.</p></div><div class="card"><div class="ic">🎣</div><h3>Fishing communities</h3><p>Fishermen depend on healthy seas. Plastic pollution is a concern for fish health and coastal livelihoods.</p></div><div class="card"><div class="ic">🌊</div><h3>Action at the source</h3><p>Filtering wastewater before it reaches rivers and the sea can help reduce the microplastics entering marine waters.</p></div></div>
+<div class="card" style="margin-top:14px;border-left:5px solid var(--a)"><h3>Our scope</h3><p>MICRO-GUARD is an effort to help reduce microplastic pollution in wastewater before it reaches the sea. It is not a tool that directly solves the problems faced by fishermen, and its removal performance is still to be validated by experiments.</p></div></section>
+
+<section id="future" style="padding-top:0"><h2>Future Scope</h2>
+<div class="grid"><div class="card"><div class="ic">📡</div><h3>Automated monitoring</h3><p>Control the pump and stages automatically.</p></div><div class="card"><div class="ic">🔬</div><h3>Water-quality sensors</h3><p>Measure turbidity and particle level live.</p></div><div class="card"><div class="ic">🏙️</div><h3>Wastewater treatment</h3><p>Scale up for larger treatment plants.</p></div></div></section>
+
+<section id="team" style="padding-top:0"><h2>Our Team – Team Bluepluse</h2>
+<div class="grid"><div class="card"><div class="ic">👩‍💻</div><h3>Jaisakthi</h3><p>VLSI</p></div><div class="card"><div class="ic">📶</div><h3>Tamilaruvi</h3><p>ECE</p></div><div class="card"><div class="ic">🩺</div><h3>Parthasarathi</h3><p>BME</p></div><div class="card"><div class="ic">⚙️</div><h3>Sathya Swaroop</h3><p>Mechanical</p></div></div></section>
+
+<footer><b>MICRO-GUARD</b> · UN SDG 14 – Life Below Water<br>Team Bluepluse: Jaisakthi · Tamilaruvi · Parthasarathi · Sathya Swaroop<br><a href="#home" style="color:#7fe3d6">Back to top ↑</a></footer>
+
+<script>
+var S=[
+["🪣","Polluted Water Collection","Inlet tank","Polluted water is collected and a pump sends it into the system at a steady flow. This stage supplies the raw input to all later stages.",60],
+["🕸️","Stainless Steel Mesh","Coarse filter","A stainless steel mesh blocks large debris and bigger plastic fragments, protecting the finer filters downstream.",42],
+["🧵","Fine Filter Cloth","Fine filter","A fine cloth layer traps smaller fibres and fragments that pass through the mesh.",28],
+["🌀","Centrifugal Separation","Spin chamber","A motor spins the water so denser plastic particles are thrown outward and collected, away from the clean flow.",14],
+["🧫","Membrane Filtration","Polishing filter","A fine membrane captures the smallest remaining particles, giving the final polishing step.",4],
+["✅","Treated Water Collection","Outlet tank","Treated water is collected in the outlet tank, while captured plastic stays in the waste container.",4]];
+var C=[["🔧","PVC Pipes","Carry water between stages."],["🕸️","Stainless Steel Mesh","Coarse particle barrier."],["🧵","Fine Filter Cloth","Traps small fibres."],["🧫","Membrane Filter","Fine final filtration."],["⚙️","Water Pump","Drives water through the system."],["🔌","Motor","Powers the centrifugal chamber."],["🌀","Centrifugal Chamber","Separates dense particles by spin."],["🛢️","Water Tanks","Inlet and treated water storage."],["🗑️","Plastic Waste Container","Collects removed plastic."]];
+var $=function(i){return document.getElementById(i)};
+var sel=$("stages");
+S.forEach(function(s,i){var b=document.createElement("button");b.className="st";b.innerHTML='<div class="ic">'+s[0]+'</div><div class="n">Stage '+(i+1)+'</div>'+s[1]+'<small>'+s[2]+'</small>';b.onclick=function(){show(i)};sel.appendChild(b)});
+function show(i){[].forEach.call(sel.children,function(c,j){c.classList.toggle("on",i===j)});$("info").innerHTML="<b>Stage "+(i+1)+" – "+S[i][1]+"</b><br>"+S[i][3]}
+show(0);$("jsmsg").style.display="none";
+$("comps").innerHTML=C.map(function(c){return '<div class="card"><div class="ic">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div>'}).join("");
+$("plist").innerHTML=S.map(function(s){return "<li>"+s[1]+"</li>"}).join("");
+var N=60;
+function dots(id){var e=$(id);e.innerHTML="";for(var i=0;i<N;i++)e.appendChild(document.createElement("i"))}
+function paint(id,rem){[].forEach.call($(id).children,function(d,i){d.classList.toggle("gone",i>=rem)})}
+var K=[1,.7,.67,.5,.29,1];
+function on(i){var c=document.querySelector('.opt[data-i="'+i+'"]');return !c||c.checked}
+function remain(c){var r=N;for(var i=1;i<=c;i++)if(on(i))r=r*K[i];return Math.round(r)}
+var cur=-1,tm=null;
+function render(){
+ var rem=remain(cur);
+ paint("live",rem);$("cnt").textContent=rem;
+ $("pbar").style.width=((cur+1)/6*100)+"%";
+ [].forEach.call($("plist").children,function(l,i){l.className=!on(i)?"off":(i<=cur?"d":"")});
+ $("stmsg").textContent=cur<0?"Press Start to begin the demo.":(cur===5?"Filtration complete (sample data).":"Stage "+(cur+1)+": "+S[cur][1]);
+ if(cur>=0)show(cur);
+ if(cur===5){paint("after",remain(5));stop(true)}
+}
+function stop(done){clearInterval(tm);tm=null;$("flow2").classList.add("off");$("bStart").disabled=false;$("bStop").disabled=true;$("bStart").textContent=done?"▶ Run Again":"▶ Resume"}
+function tick(){do{cur++}while(cur<5&&!on(cur));render()}
+$("bStart").onclick=function(){if(cur>=5)reset();$("flow2").classList.remove("off");$("bStart").disabled=true;$("bStop").disabled=false;tick();if(cur<5)tm=setInterval(tick,+$("spd").value)};
+$("bStop").onclick=function(){stop(false)};
+function reset(){clearInterval(tm);tm=null;cur=-1;$("flow2").classList.add("off");$("bStart").disabled=false;$("bStop").disabled=true;$("bStart").textContent="▶ Start Filtration";paint("after",N);render();paint("after",0);[].forEach.call($("after").children,function(d){d.classList.add("gone")})}
+dots("live");dots("before");dots("after");reset();
+[].forEach.call(document.querySelectorAll(".opt"),function(c){c.onchange=function(){reset();$("stmsg").textContent="Options changed. Press Start Filtration."}});
+$("spd").onchange=function(){if(tm){clearInterval(tm);tm=setInterval(tick,+$("spd").value)}};
+</script>
+</body>
+</html>
